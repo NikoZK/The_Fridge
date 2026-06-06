@@ -11,7 +11,7 @@
   $: currentUsername = $userStore.username
 
   onMount(() => {
-    socket = io('http://localhost:8080', { withCredentials: true })
+    socket = io()
 
     socket.on('post:all', (posts) => {
       dinnerStore = posts

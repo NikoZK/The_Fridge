@@ -5,7 +5,7 @@
   let isAllowed = false
 
   onMount(async () => {
-    const response = await fetch('http://localhost:8080/auth/me', {
+    const response = await fetch('/auth/me', {
       credentials: 'include'
     })
     if (response.ok) {

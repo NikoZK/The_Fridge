@@ -11,6 +11,7 @@ import http from 'http'
 import { Server } from 'socket.io'
 
 const app = express()
+app.set('trust proxy', 1)
 app.use(
   cors({
     origin: ['http://localhost:5173', 'http://localhost:5174'],
@@ -26,7 +27,7 @@ const sessionMiddleware = session({
   secret: process.env.SESSION_SECRET,
   resave: false,
   saveUninitialized: false,
-  cookie: { secure: false }
+  cookie: { secure: true }
 })
 
 app.use(sessionMiddleware)
@@ -67,12 +68,7 @@ app.get('/*splat', (req, res) => {
 
 const server = http.createServer(app)
 
-const io = new Server(server, {
-  cors: {
-    origin: 'http://localhost:5173',
-    credentials: true
-  }
-})
+const io = new Server(server)
 
 const dinnerPosts = []
 

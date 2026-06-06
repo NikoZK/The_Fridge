@@ -21,7 +21,7 @@
   let isLoggedIn = false
 
   onMount(async () => {
-    const response = await fetch('http://localhost:8080/auth/me', {
+    const response = await fetch('/auth/me', {
       credentials: 'include'
     })
     isLoggedIn = response.ok
@@ -36,7 +36,7 @@
   })
 
   async function logout() {
-    const response = await fetch('http://localhost:8080/auth/logout', {
+    const response = await fetch('/auth/logout', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       credentials: 'include'
